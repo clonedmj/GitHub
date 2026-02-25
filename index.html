@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NCAA March Madness Bracket</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">
+    <div class="header-left">
+      <h1>NCAA March Madness</h1>
+      <span class="subtitle">2025 Tournament Bracket</span>
+    </div>
+    <div class="header-controls">
+      <button onclick="resetBracket()" class="btn btn-reset">Reset Bracket</button>
+      <button onclick="autoFill()" class="btn btn-fill">Auto-Fill (Higher Seed)</button>
+      <button onclick="printBracket()" class="btn btn-print">Print</button>
+    </div>
+  </div>
+
+  <div class="progress-bar" id="progress-bar">
+    <div class="progress-fill" id="progress-fill"></div>
+    <span class="progress-label" id="progress-label">0 / 63 games picked</span>
+  </div>
+
+  <div class="bracket-outer">
+    <!-- TOP HALF: East (left) and West (right) -->
+    <div class="bracket-half top-half">
+      <div class="region-block left-region" id="east-region"></div>
+      <div class="final-four-block" id="final-four-top"></div>
+      <div class="region-block right-region" id="west-region"></div>
+    </div>
+
+    <!-- CHAMPIONSHIP CENTER -->
+    <div class="championship-block" id="championship-block"></div>
+
+    <!-- BOTTOM HALF: Midwest (left) and South (right) -->
+    <div class="bracket-half bottom-half">
+      <div class="region-block left-region" id="midwest-region"></div>
+      <div class="final-four-block" id="final-four-bottom"></div>
+      <div class="region-block right-region" id="south-region"></div>
+    </div>
+  </div>
+
+  <div class="champion-banner" id="champion-banner" style="display:none">
+    <div class="trophy">&#127942;</div>
+    <div class="champion-text">
+      <div class="champion-label">2025 CHAMPION</div>
+      <div class="champion-name" id="champion-name"></div>
+    </div>
+  </div>
+
+  <script src="bracket.js"></script>
+</body>
+</html>
