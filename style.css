@@ -1,0 +1,360 @@
+/* ── Reset & Base ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #21262d;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --accent: #1f6feb;
+  --accent-hover: #388bfd;
+  --win: #238636;
+  --win-text: #3fb950;
+  --loss: #4a1e20;
+  --loss-text: #6e7681;
+  --gold: #d4a017;
+  --round-height: 72px;
+  --team-h: 32px;
+  --gap: 4px;
+  --game-gap: 8px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  min-height: 100vh;
+  overflow-x: auto;
+}
+
+/* ── Header ───────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+
+.subtitle {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.header-controls { display: flex; gap: 8px; }
+
+.btn {
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--surface2);
+  color: var(--text);
+}
+.btn:hover { border-color: var(--accent); color: var(--accent-hover); }
+.btn-reset:hover { border-color: #da3633; color: #f85149; }
+.btn-fill { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-fill:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+
+/* ── Progress Bar ─────────────────────────────────── */
+.progress-bar {
+  position: relative;
+  height: 28px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1f6feb, #388bfd);
+  width: 0%;
+  transition: width 0.4s ease;
+}
+.progress-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0,0,0,.8);
+}
+
+/* ── Bracket Layout ───────────────────────────────── */
+.bracket-outer {
+  padding: 16px;
+  min-width: 1100px;
+}
+
+.bracket-half {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.championship-block {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4px 0;
+}
+
+/* ── Region Block ─────────────────────────────────── */
+.region-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.region-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  text-align: center;
+  padding: 4px 0 6px;
+  text-transform: uppercase;
+}
+
+.left-region { flex-direction: row; }
+.right-region { flex-direction: row-reverse; }
+
+/* ── Round Column ─────────────────────────────────── */
+.round-col {
+  display: flex;
+  flex-direction: column;
+  width: 140px;
+}
+
+.round-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  text-align: center;
+  padding-bottom: 6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.games-col {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* ── Game ─────────────────────────────────────────── */
+.game-wrapper {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.game {
+  width: 128px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+/* connector line between game and next round */
+.connector {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Team Slot ─────────────────────────────────────── */
+.team-slot {
+  display: flex;
+  align-items: center;
+  height: var(--team-h);
+  padding: 0 7px;
+  gap: 6px;
+  cursor: pointer;
+  transition: background 0.1s;
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+}
+.team-slot:last-child { border-bottom: none; }
+
+.team-slot:hover:not(.tbd):not(.eliminated) {
+  background: rgba(31, 111, 235, 0.15);
+}
+
+.team-slot.winner {
+  background: rgba(35, 134, 54, 0.18);
+}
+
+.team-slot.eliminated {
+  opacity: 0.45;
+  cursor: default;
+  text-decoration: line-through;
+  color: var(--loss-text);
+}
+
+.team-slot.tbd {
+  cursor: default;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.seed {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  min-width: 14px;
+  text-align: right;
+}
+
+.team-name {
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 90px;
+}
+
+.team-slot.winner .team-name { color: var(--win-text); }
+
+/* game divider line */
+.game-divider {
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Final Four Block ──────────────────────────────── */
+.final-four-block {
+  width: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 8px;
+}
+
+.ff-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--gold);
+  text-transform: uppercase;
+  text-align: center;
+  padding-bottom: 6px;
+}
+
+.ff-games {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.ff-game {
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+  width: 100%;
+}
+
+/* ── Championship Block ──────────────────────────── */
+.champ-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.champ-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.champ-game {
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+  width: 148px;
+  box-shadow: 0 0 12px rgba(212,160,23,0.25);
+}
+
+.champ-game .team-slot { height: 38px; }
+.champ-game .seed { font-size: 11px; }
+.champ-game .team-name { font-size: 13px; font-weight: 600; max-width: 100px; }
+
+/* ── Champion Banner ──────────────────────────────── */
+.champion-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 16px auto;
+  padding: 16px 32px;
+  max-width: 400px;
+  background: linear-gradient(135deg, #1a1000, #2c1e00);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  box-shadow: 0 0 24px rgba(212,160,23,0.35);
+}
+
+.trophy { font-size: 40px; }
+.champion-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.champion-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffd700;
+}
+
+/* ── Right-side region mirroring ──────────────────── */
+/* Right regions read right-to-left (R1 on outside, E8 near center) */
+.right-region .round-col { direction: rtl; }
+.right-region .round-col .round-label { direction: ltr; }
+.right-region .round-col .game-wrapper { flex-direction: row-reverse; }
+.right-region .round-col .team-slot { flex-direction: row; }
+
+/* ── Vertical centering for rounds ────────────────── */
+.games-col { justify-content: space-around; }
+
+@media print {
+  .header-controls, .progress-bar, .btn { display: none; }
+  body { background: white; color: black; }
+  .game, .ff-game, .champ-game { border-color: #999; background: white; }
+  .team-slot { border-color: #ccc; }
+  .region-label, .round-label, .ff-label, .champ-label { color: #333; }
+  .seed { color: #666; }
+  .team-name { color: #000; }
+}
